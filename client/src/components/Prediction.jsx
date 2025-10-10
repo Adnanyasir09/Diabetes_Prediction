@@ -16,6 +16,25 @@ const Prediction = () => {
   const [prediction, setPrediction] = useState(null);
   const [buttonDisabled, setButtonDisabled] = useState(false);
 
+  // --- START: Keep-alive logic ---
+  useEffect(() => {
+    // The URL of your prediction backend you want to keep active
+    const predictionApiUrl = "https://diabetes-prediction-1-6a5i.onrender.com/"; 
+
+    // Function to ping the server
+    const keepBackendAlive = () => {
+      axios.get(predictionApiUrl)
+        .then(() => console.log("Prediction server pinged successfully."))
+        .catch((error) => console.error("Error pinging prediction server:", error.message));
+    };
+
+    // Set an interval to call the function every 13 minutes (800000 ms)
+    const intervalId = setInterval(keepBackendAlive, 800000);
+    // Initial call to ensure the server is pinged immediately on component mount
+    return () => clearInterval(intervalId);
+  }, []); // The empty dependency array ensures this runs only once when the component mounts.
+  // --- END: Keep-alive logic ---
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setButtonDisabled(true);
