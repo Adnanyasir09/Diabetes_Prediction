@@ -3,6 +3,9 @@ import os
 import pandas as pd
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+import threading
+import time
+import requests
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
@@ -74,8 +77,26 @@ def predictions():
 
 
 # -----------------------------
+# Keep-Alive Thread
+# -----------------------------
+def keep_alive():
+    """Pings the Render service every 13 minutes to keep it awake."""
+    url = "https://diabetes-prediction-1-6a5i.onrender.com/"
+    while True:
+        try:
+            res = requests.get(url)
+            print(f"[Keep-Alive] Pinged server: {res.status_code}")
+        except Exception as e:
+            print(f"[Keep-Alive] Error pinging server: {e}")
+        time.sleep(780)  # 13 minutes = 780 seconds
+
+
+# -----------------------------
 # Entry Point
 # -----------------------------
 if __name__ == '__main__':
-    # Use gunicorn in Render, but this runs for local dev
+    # Start keep-alive thread
+    threading.Thread(target=keep_alive, daemon=True).start()
+
+    # Run the Flask app
     app.run(host='0.0.0.0', port=8000, debug=True)
