@@ -28,9 +28,12 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
             <Link to="/" className="text-white font-bold flex items-center">
-              <img src={logo_final} alt="Logo" style={logoStyle} />
-              <span className="ml-2">PreDiaBet</span>
-            </Link>
+  <img src={logo_final} alt="Logo" style={logoStyle} />
+  <span className="ml-3 text-2xl md:text-3xl font-extrabold tracking-wider text-gradient bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, #00C6FF, #0072FF)' }}>
+    GlucoAlert
+  </span>
+</Link>
+
           </div>
           <div className="hidden 850px:block">
             <div className="ml-10 flex items-center space-x-4">

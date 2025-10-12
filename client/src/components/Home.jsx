@@ -1,11 +1,11 @@
-import React from "react";
-import diabetesImg from "../assets/diabetes.jpeg";
+
+import diabetesImg from "../assets/diabetes.jpg";
 import dataInfoImg from "../assets/dataInfo.jpeg";
 import predictionImg from "../assets/prediction.jpeg";
 import visualizationImg from "../assets/Visualization.jpeg";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import Testimonials from "./Testimonials/Testimonials.jsx";
+
 
 const Home = () => {
   return (
@@ -21,106 +21,54 @@ const Home = () => {
         }}
       >
         <div className="p-8 text-center space-y-6">
-          <motion.h1
-            initial={{ opacity: 0, y: -150 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1,
-              type: "spring",
-              stiffness: 100,
-              delay: 0.5,
-            }}
-            className="text-white font-extrabold"
-            style={{
-              fontFamily: "'Abhaya Libre ExtraBold'",
-              fontSize: "clamp(30px, 5vw, 50px)",
-              lineHeight: "1.5",
-              textAlign: "center",
-            }}
-          >
-            Welcome to the Diabetes Predictor!
-          </motion.h1>
+  {/* Heading */}
+  <h1
+  className="text-transparent bg-clip-text font-extrabold"
+  style={{
+    fontFamily: "'Abhaya Libre ExtraBold', serif",
+    fontSize: "clamp(30px, 5vw, 50px)",
+    lineHeight: "1.5",
+    textAlign: "center",
+    backgroundImage: "linear-gradient(90deg, #00C6FF, #0072FF)",
+    textShadow: "2px 2px 4px rgba(0, 0, 0, 0.3)",
+    marginTop: "-300px" // move heading 60px upward
+  }}
+>
+  Welcome to the Diabetes Predictor!
+</h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 150 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.8,
-              type: "spring",
-              stiffness: 100,
-              delay: 1,
-            }}
-            className="text-white font-extrabold"
-            style={{
-              fontFamily: "'Abhaya Libre ExtraBold', serif",
-              fontSize: "clamp(20px, 4vw, 40px)",
-              lineHeight: "1.5",
-              textAlign: "center",
-            }}
-          >
-            Know your risk
-          </motion.p>
+  {/* Button */}
+  <div
+    className="w-full max-w-xs mx-auto rounded-lg"
+    style={{
+      background: "#00C49A",
+      border: "0.7px solid #5C3200",
+      borderRadius: "10px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "10px",
+      cursor: "pointer",
+      transition: "all 0.3s ease",
+      marginTop: "50px",
+    }}
+  >
+    <Link
+      to="/prediction"
+      className="w-full h-full flex items-center justify-center text-white font-extrabold"
+      style={{
+        fontFamily: "'Abhaya Libre ExtraBold', serif",
+        fontSize: "clamp(14px, 3vw, 23px)",
+        textAlign: "center",
+        textDecoration: "none",
 
-          <motion.p
-            initial={{ opacity: 0, y: 150 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.8,
-              type: "spring",
-              stiffness: 100,
-              delay: 1.2,
-            }}
-            className="text-white font-extrabold"
-            style={{
-              fontFamily: "'Abhaya Libre ExtraBold', serif",
-              fontSize: "clamp(20px, 4vw, 40px)",
-              lineHeight: "1.5",
-              textAlign: "center",
-            }}
-          >
-            Take control of your health.
-          </motion.p>
+      }}
+    >
+      GET STARTED
+    </Link>
+  </div>
+</div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 150 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.85,
-              type: "spring",
-              stiffness: 100,
-              delay: 1.2,
-            }}
-            className="w-full max-w-xs"
-            style={{
-              background: "#FF9900",
-              border: "0.7px solid #5C3200",
-              borderRadius: "10px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "10px",
-              margin: "0 auto",
-            }}
-          >
-            <Link
-              to="/prediction"
-              className="w-full h-full flex items-center justify-center text-white font-extrabold"
-              style={{
-                fontFamily: "'Abhaya Libre ExtraBold', serif",
-                fontSize: "clamp(14px, 3vw, 23px)",
-                textAlign: "center",
-                textDecoration: "none",
-                backgroundColor: "transparent",
-              }}
-            >
-              GET STARTED
-            </Link>
-          </motion.div>
-        </div>
       </div>
 
       <div className="container mx-auto my-8 px-4">
@@ -293,7 +241,7 @@ const Home = () => {
           delay: 1,
         }}
       >
-        <Testimonials />
+        
       </motion.div>
     </div>
   );

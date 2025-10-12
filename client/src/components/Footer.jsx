@@ -32,11 +32,11 @@ const Footer = () => {
           <h2 className="text-2xl font-semibold mb-4">Contact Us</h2>
           <div className="flex items-center text-gray-400 text-lg mb-4">
             <FaMapMarkerAlt className="mr-2 text-2xl" />
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">123 Street Name, City Name, Country</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">Kiet Group Of Institutions, Delhi-NCR, India</a>
           </div>
           <div className="flex items-center text-gray-400 text-lg mb-4">
             <FaEnvelope className="mr-2 text-2xl" />
-            <a href="mailto:abc@gmail.com" className="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">abc@gmail.com</a>
+            <a href="mailto:abc@gmail.com" className="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">mr.adnan.yasir@gmail.com</a>
           </div>
           <div className="flex items-center text-gray-400 text-lg">
             <FaPhone className="mr-2" />
@@ -45,14 +45,28 @@ const Footer = () => {
         </div>
 
         <div className="w-full md:w-1/4 mb-8 md:mb-0">
-          <h2 className="text-2xl font-semibold mb-4">Stay Connected</h2>
-          
-        </div>
+  <h2 className="text-2xl font-semibold mb-4">Stay Connected</h2>
+  <div className="flex space-x-4 text-2xl text-gray-400">
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">
+      <FaInstagram />
+    </a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">
+      <FaLinkedinIn />
+    </a>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">
+      <FaGithub />
+    </a>
+    <a href="https://quora.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">
+      <FaQuora />
+    </a>
+  </div>
+</div>
+
       </div>
 
       <div className="border-t border-gray-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center px-6 md:px-12 lg:px-20">
         <div className="text-gray-400 text-center md:text-left mb-4 md:mb-0">
-          <p>&copy; 2024 Diabetes Prediction. All rights reserved.</p>
+          <p>&copy; 2025 Diabetes Prediction. All rights reserved.</p>
         </div>
         
       </div>
