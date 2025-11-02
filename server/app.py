@@ -77,18 +77,18 @@ def predictions():
 
 
 # -----------------------------
-# Keep-Alive Thread
-# -----------------------------
-def keep_alive():
-    """Pings the Render service every 13 minutes to keep it awake."""
-    url = "https://diabetes-prediction-1-6a5i.onrender.com/"
-    while True:
-        try:
-            res = requests.get(url)
-            print(f"[Keep-Alive] Pinged server: {res.status_code}")
-        except Exception as e:
-            print(f"[Keep-Alive] Error pinging server: {e}")
-        time.sleep(780)  # 13 minutes = 780 seconds
+
+
+# def keep_alive():
+#     """Pings the Render service every 13 minutes to keep it awake."""
+#     url = "https://diabetes-prediction-1-6a5i.onrender.com/"
+#     while True:
+#         try:
+#             res = requests.get(url)
+#             print(f"[Keep-Alive] Pinged server: {res.status_code}")
+#         except Exception as e:
+#             print(f"[Keep-Alive] Error pinging server: {e}")
+#         time.sleep(780)  # 13 minutes = 780 seconds
 
 
 # -----------------------------
